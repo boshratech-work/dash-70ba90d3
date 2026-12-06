@@ -1,5 +1,5 @@
 /* Offline cache for the Boshra Tech dashboard */
-var CACHE = "bt-dash-v7";
+var CACHE = "bt-dash-v11";
 var ASSETS = [
   "./",
   "./index.html",
