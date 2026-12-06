@@ -47,6 +47,54 @@ html[dir="ltr"] body{font-family:"Noto Sans","Segoe UI",system-ui,-apple-system,
 /* banners */
 .banner{
   display:flex;gap:10px;align-items:flex-start;
+  --bg:#0a1120;
+  --bg2:#0e1728;
+  --card:#141e33;
+  --card2:#18243c;
+  --line:#22304b;
+  --txt:#e8eefb;
+  --muted:#93a4c2;
+  --dim:#6b7c9b;
+  --teal:#2dd4bf;
+  --teal-d:#0f766e;
+  --amber:#f5b942;
+  --amber-d:#7c5a13;
+  --green:#4ade80;
+  --green-d:#166534;
+  --grey:#64748b;
+  --red:#fb7185;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 600px at 50% -10%,#16243d 0%,var(--bg) 55%) no-repeat,var(--bg);
+  color:var(--txt);
+  font-family:"Noto Sans Arabic","Noto Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.6;
+  min-height:100vh;
+  padding:calc(14px + env(safe-area-inset-top)) 14px calc(22px + env(safe-area-inset-bottom));
+}
+html[dir="ltr"] body{font-family:"Noto Sans","Segoe UI",system-ui,-apple-system,sans-serif}
+.app{max-width:560px;margin:0 auto}
+.skeleton{color:var(--dim);text-align:center;padding:60px 0}
+
+/* header */
+.hdr{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.hdr img{width:46px;height:46px;border-radius:14px;box-shadow:var(--shadow)}
+.hdr .t{flex:1;min-width:0}
+.hdr h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.2px}
+.hdr .sub{margin:1px 0 0;font-size:12.5px;color:var(--muted)}
+.langbtn{
+  background:var(--card);color:var(--txt);border:1px solid var(--line);
+  border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer
+}
+.langbtn:active{transform:scale(.97)}
+
+/* banners */
+.banner{
+  display:flex;gap:10px;align-items:flex-start;
   border-radius:14px;padding:11px 13px;margin:0 0 12px;font-size:13.5px;line-height:1.5;
   border:1px solid var(--amber-d);background:linear-gradient(180deg,#2a2412,#1d1a10);color:#ffe9b8
 }
@@ -118,6 +166,7 @@ html[dir="ltr"] body{font-family:"Noto Sans","Segoe UI",system-ui,-apple-system,
 .details .upd{font-size:12.5px;color:var(--muted);border-inline-start:2px solid var(--line);padding-inline-start:9px}
 .details .upd b{color:var(--txt);font-weight:600;display:block;font-size:11.5px;margin-bottom:2px}
 .details .why{font-size:11.5px;color:var(--dim)}
+.details .k-orig{font-size:11px;font-weight:600;color:var(--dim);margin:2px 0 5px;letter-spacing:.02em}
 
 .empty{text-align:center;color:var(--dim);padding:26px 10px;font-size:13.5px}
 .foot{margin:18px 0 0;text-align:center;font-size:11.5px;color:var(--dim);line-height:1.7}
@@ -174,3 +223,17 @@ html[dir="ltr"] body{font-family:"Noto Sans","Segoe UI",system-ui,-apple-system,
 .lock-label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 6px}
 .lock-input{text-align:left;unicode-bidi:plaintext}
 .lock-input::placeholder{color:var(--dim);letter-spacing:1px;opacity:.75}
+
+/* continue in chat */
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:11px;width:100%;padding:11px;border-radius:12px;border:1px solid #1f6b5f;background:#0d2a26;color:#9df0e2;font-size:13.5px;font-weight:700;text-decoration:none}
+.wa-btn:active{transform:scale(.99)}
+.wa-btn svg{flex:0 0 auto}
+.bar-na{opacity:.4}
+.b-mem{background:#1e2739;color:#b9c6dd;border-color:#33415c}
+.card .more{margin-top:8px}
+
+/* long tokens must never widen the page */
+html,body{max-width:100%;overflow-x:hidden}
+.app{min-width:0}
+.card,.week,.lock-card{min-width:0}
+.card h3,.meta .v,.nums,.details,.upd,.why,.count,.banner div,.week .foot{overflow-wrap:anywhere;word-break:break-word}
