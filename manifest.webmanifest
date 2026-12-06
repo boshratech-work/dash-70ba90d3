@@ -1,0 +1,42 @@
+{
+  "name": "لوحة بشرى",
+  "short_name": "لوحة بشرى",
+  "description": "لوحة واحدة لكل المشاريع: نسبة الإنجاز، آخر تحديث، الخطوة الجاية، واللي مستني ردك.",
+  "start_url": "/dash-70ba90d3/",
+  "scope": "/dash-70ba90d3/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#0a1120",
+  "theme_color": "#0a1120",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": [
+    "productivity",
+    "business"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/dash-70ba90d3/"
+}
