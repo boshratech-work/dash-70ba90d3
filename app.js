@@ -33,8 +33,9 @@
       foot2: "من غير نت، الصفحة بتفتح من النسخة المحفوظة.",
       linked: "مهام مرتبطة",
       continueChat: "كمّل في المحادثة", summary: "ملخص",
-      wa: "واتساب", waAria: "افتح محادتنا على واتساب",
-      waScope: "واتساب هيفتح على:", waClear: "امسح المشروع من الزر",
+      tg: "تليجرام", tgAria: "افتح محادتنا على تليجرام",
+      tgScope: "تليجرام هيفتح على:", tgClear: "امسح المشروع من الزر",
+      tgNote: "الرسالة اتنسخت — الصقها في شات تليجرام",
       origNote: "الملاحظة الأصلية",
       fromMemory: "من ملف المشروع في الذاكرة",
       memNote: "المشروع ده من ملفات الذاكرة عندي، مش من سجل مشاريع متابع، فمفيش نسبة إنجاز محسوبة.",
@@ -79,8 +80,9 @@
       foot2: "Offline, the app opens from the saved copy.",
       linked: "Linked work",
       continueChat: "Continue in chat", summary: "Summary",
-      wa: "WhatsApp", waAria: "Open our WhatsApp chat",
-      waScope: "WhatsApp will open on:", waClear: "Clear the project from the button",
+      tg: "Telegram", tgAria: "Open our Telegram chat",
+      tgScope: "Telegram will open on:", tgClear: "Clear the project from the button",
+      tgNote: "Message copied - paste it into the Telegram chat",
       origNote: "Original note",
       fromMemory: "from the project file in memory",
       memNote: "This project comes from my memory files, not a tracked project, so there is no progress figure.",
@@ -279,10 +281,48 @@
     for (var i = 0; i < d.projects.length; i++) if (d.projects[i].id === state.current) return d.projects[i];
     return null;
   }
-  function waHref(p) {
-    var base = "https://wa.me/16508702892";
-    if (!p) return base;
-    return base + "?text=" + encodeURIComponent("عايز نكمل مشروع: " + (p.title_ar || p.title || ""));
+  var TG_URL = "https://t.me/instinct_telegram_bot";
+  function tgHref(p) { return TG_URL; }
+  function tgMessage(p) {
+    return "عايز نكمل مشروع: " + ((p && (p.title_ar || p.title)) || "");
+  }
+  /* Telegram cannot carry a prefilled message into a bot chat, so the text is
+     copied to the clipboard and the user pastes it. */
+  function tgCopy(txt) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt)["catch"](function () { tgCopyFallback(txt); });
+        return;
+      }
+    } catch (e) {}
+    tgCopyFallback(txt);
+  }
+  function tgCopyFallback(txt) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (e) {}
+  }
+  function tgToast(msg) {
+    var old = document.getElementById("tgToast");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var d = el("div", "tg-toast", esc(msg));
+    d.id = "tgToast";
+    document.body.appendChild(d);
+    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 8000);
+  }
+  function tgHandoff(p) {
+    var pj = p || currentProject();
+    if (!pj) return;
+    tgCopy(tgMessage(pj));
+    tgToast(t().tgNote);
   }
   function setCurrent(id) {
     if (state.current === id) return;
@@ -290,36 +330,37 @@
     try {
       if (id) localStorage.setItem(LS.current, id); else localStorage.removeItem(LS.current);
     } catch (e) {}
-    refreshWaScope();
+    refreshTgScope();
   }
-  function refreshWaScope() {
+  function refreshTgScope() {
     var p = currentProject();
     var a = document.querySelector(".hdr .wabtn");
-    if (a) a.href = waHref(p);
-    var box = document.getElementById("waScope");
-    if (box) box.parentNode.replaceChild(waScopeRow(p), box);
+    if (a) a.href = tgHref(p);
+    var box = document.getElementById("tgScope");
+    if (box) box.parentNode.replaceChild(tgScopeRow(p), box);
   }
-  function waScopeRow(p) {
+  function tgScopeRow(p) {
     var row = el("div", "wascope");
-    row.id = "waScope";
+    row.id = "tgScope";
     if (!p) { row.style.display = "none"; return row; }
-    row.innerHTML = '<span class="ic">' + ICON.wa + "</span><span>" + esc(t().waScope) + "</span><b>" +
+    row.innerHTML = '<span class="ic">' + ICON.wa + "</span><span>" + esc(t().tgScope) + "</span><b>" +
       esc(projectTitle(p)) + "</b>";
     var x = el("button", "wa-x", "✕");
-    x.setAttribute("aria-label", t().waClear);
+    x.setAttribute("aria-label", t().tgClear);
     x.onclick = function () { setCurrent(null); };
     row.appendChild(x);
     return row;
   }
 
-  /* always-there way back into the WhatsApp conversation */
-  function waButton() {
+  /* always-there way back into the Telegram conversation */
+  function tgButton() {
     var a = el("a", "wabtn");
-    a.href = waHref(currentProject());
+    a.href = TG_URL;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
-    a.setAttribute("aria-label", t().waAria);
-    a.innerHTML = ICON.wa + "<span>" + esc(t().wa) + "</span>";
+    a.setAttribute("aria-label", t().tgAria);
+    a.innerHTML = ICON.wa + "<span>" + esc(t().tg) + "</span>";
+    a.onclick = function () { tgHandoff(currentProject()); };
     return a;
   }
 
@@ -411,7 +452,7 @@
     var note = el("p", "lock-note", esc(t().wherePass));
     w.appendChild(note);
     var lrow = el("div", "lock-actions");
-    lrow.appendChild(waButton());
+    lrow.appendChild(tgButton());
     lrow.appendChild(langButton());
     w.appendChild(lrow);
     app.appendChild(w);
@@ -446,7 +487,7 @@
       '<div class="t"><h1>' + esc(t().appName) + "</h1>" +
       '<p class="sub">' + esc(t().appSub) + " · " + esc(todayLabel()) + "</p></div>";
     var btns = el("div", "hdr-btns");
-    btns.appendChild(waButton());
+    btns.appendChild(tgButton());
     btns.appendChild(langButton());
     h.appendChild(btns);
     return h;
@@ -559,13 +600,12 @@
     return row;
   }
 
-  function waLink(p) {
-    var title = p.title_ar || p.title || "";
-    var msg = "عايز نكمل مشروع: " + title;
+  function tgLink(p) {
     var a = el("a", "wa-btn", ICON.chat + " " + esc(t().continueChat));
-    a.href = "https://wa.me/16508702892?text=" + encodeURIComponent(msg);
+    a.href = TG_URL;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
+    a.onclick = function () { tgHandoff(p); };
     return a;
   }
 
@@ -599,7 +639,7 @@
     c.onclick = function (ev) {
       setCurrent(p.id);
     };
-    c.appendChild(waLink(p));
+    c.appendChild(tgLink(p));
 
     var hasDetails = (p.updates && p.updates.length) || isMem;
     if (hasDetails) {
@@ -665,7 +705,7 @@
     app.innerHTML = "";
 
     app.appendChild(header(d));
-    app.appendChild(waScopeRow(currentProject()));
+    app.appendChild(tgScopeRow(currentProject()));
     app.appendChild(statusBanner(d));
 
     var isSunday = new Date().getDay() === 0;

@@ -210,3 +210,5 @@ html,body{max-width:100%;overflow-x:hidden}
 .app{min-width:0}
 .card,.week,.lock-card{min-width:0}
 .card h3,.meta .v,.nums,.details,.upd,.why,.count,.banner div,.week .foot{overflow-wrap:anywhere;word-break:break-word}
+
+.tg-toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(92vw,520px);background:#0d2a26;border:1px solid #1f6b5f;color:#9df0e2;padding:10px 14px;border-radius:12px;font-size:13.5px;font-weight:700;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:center}
