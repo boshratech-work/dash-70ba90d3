@@ -212,3 +212,9 @@ html,body{max-width:100%;overflow-x:hidden}
 .card h3,.meta .v,.nums,.details,.upd,.why,.count,.banner div,.week .foot{overflow-wrap:anywhere;word-break:break-word}
 
 .tg-toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(92vw,520px);background:#0d2a26;border:1px solid #1f6b5f;color:#9df0e2;padding:10px 14px;border-radius:12px;font-size:13.5px;font-weight:700;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:center}
+.tg-msg{margin-top:9px}
+.tg-lab{font-size:11.5px;color:var(--muted);margin:0 2px 5px}
+.tg-row{display:flex;gap:8px;align-items:stretch}
+.tg-text{flex:1;min-width:0;background:#0b1a2c;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.55;color:var(--txt);overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;cursor:text}
+.tg-copy{flex:0 0 auto;padding:8px 12px;border-radius:10px;border:1px solid #1f6b5f;background:#0d2a26;color:#9df0e2;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.tg-copy:active{transform:scale(.98)}

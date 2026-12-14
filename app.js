@@ -36,6 +36,7 @@
       tg: "تليجرام", tgAria: "افتح محادتنا على تليجرام",
       tgScope: "تليجرام هيفتح على:", tgClear: "امسح المشروع من الزر",
       tgNote: "الرسالة اتنسخت — الصقها في شات تليجرام",
+      tgCopy: "انسخ", tgMsg: "الرسالة جاهزة للصق:",
       origNote: "الملاحظة الأصلية",
       fromMemory: "من ملف المشروع في الذاكرة",
       memNote: "المشروع ده من ملفات الذاكرة عندي، مش من سجل مشاريع متابع، فمفيش نسبة إنجاز محسوبة.",
@@ -83,6 +84,7 @@
       tg: "Telegram", tgAria: "Open our Telegram chat",
       tgScope: "Telegram will open on:", tgClear: "Clear the project from the button",
       tgNote: "Message copied - paste it into the Telegram chat",
+      tgCopy: "Copy", tgMsg: "Message ready to paste:",
       origNote: "Original note",
       fromMemory: "from the project file in memory",
       memNote: "This project comes from my memory files, not a tracked project, so there is no progress figure.",
@@ -282,7 +284,10 @@
     return null;
   }
   var TG_URL = "https://t.me/instinct_telegram_bot";
-  function tgHref(p) { return TG_URL; }
+  function tgHref(p) {
+    var m = tgMessage(p);
+    return p ? TG_URL + "?text=" + encodeURIComponent(m) : TG_URL;
+  }
   function tgMessage(p) {
     return "عايز نكمل مشروع: " + ((p && (p.title_ar || p.title)) || "");
   }
@@ -355,7 +360,7 @@
   /* always-there way back into the Telegram conversation */
   function tgButton() {
     var a = el("a", "wabtn");
-    a.href = TG_URL;
+    a.href = tgHref(currentProject());
     a.target = "_blank";
     a.rel = "noopener noreferrer";
     a.setAttribute("aria-label", t().tgAria);
@@ -602,11 +607,34 @@
 
   function tgLink(p) {
     var a = el("a", "wa-btn", ICON.chat + " " + esc(t().continueChat));
-    a.href = TG_URL;
+    a.href = tgHref(p);
     a.target = "_blank";
     a.rel = "noopener noreferrer";
     a.onclick = function () { tgHandoff(p); };
     return a;
+  }
+
+  /* the exact line is always on screen, so a blocked clipboard still leaves him
+     something he can long-press and copy by hand */
+  function tgMsgRow(p) {
+    var wrap = el("div", "tg-msg");
+    var lab = el("div", "tg-lab", esc(t().tgMsg));
+    var row = el("div", "tg-row");
+    var txt = el("div", "tg-text", esc(tgMessage(p)));
+    txt.setAttribute("dir", "rtl");
+    var b = el("button", "tg-copy", esc(t().tgCopy));
+    b.type = "button";
+    b.setAttribute("aria-label", t().tgCopy);
+    b.onclick = function (ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      tgCopy(tgMessage(p));
+      tgToast(t().tgNote);
+    };
+    row.appendChild(txt);
+    row.appendChild(b);
+    wrap.appendChild(lab);
+    wrap.appendChild(row);
+    return wrap;
   }
 
   function card(p) {
@@ -640,6 +668,7 @@
       setCurrent(p.id);
     };
     c.appendChild(tgLink(p));
+    c.appendChild(tgMsgRow(p));
 
     var hasDetails = (p.updates && p.updates.length) || isMem;
     if (hasDetails) {
