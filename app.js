@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  window.BT_BUILD = "2026-12-06T20:10+02:00";
+  window.BT_BUILD = "2026-12-23T11:25+02:00";
 
   /* app icon: embedded PNG (same data URI as manifest.webmanifest), so no icon file is fetched */
   var LOGO = "data:image/png;base64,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";
@@ -33,10 +33,10 @@
       foot2: "من غير نت، الصفحة بتفتح من النسخة المحفوظة.",
       linked: "مهام مرتبطة",
       continueChat: "كمّل في المحادثة", summary: "ملخص",
-      tg: "تليجرام", tgAria: "افتح محادتنا على تليجرام",
-      tgScope: "تليجرام هيفتح على:", tgClear: "امسح المشروع من الزر",
-      tgNote: "الرسالة اتنسخت — الصقها في شات تليجرام",
-      tgCopy: "انسخ", tgMsg: "الرسالة جاهزة للصق:",
+      sg: "سجنال", sgAria: "افتح محادثتنا على سجنال",
+      sgScope: "سجنال هيفتح، والرسالة المنسوخة عن:", sgClear: "امسح المشروع من الزر",
+      sgNote: "الرسالة اتنسخت — الصقها في شات سجنال",
+      sgCopy: "انسخ", sgMsg: "الرسالة جاهزة للصق في سجنال:",
       origNote: "الملاحظة الأصلية",
       fromMemory: "من ملف المشروع في الذاكرة",
       memNote: "المشروع ده من ملفات الذاكرة عندي، مش من سجل مشاريع متابع، فمفيش نسبة إنجاز محسوبة.",
@@ -81,10 +81,10 @@
       foot2: "Offline, the app opens from the saved copy.",
       linked: "Linked work",
       continueChat: "Continue in chat", summary: "Summary",
-      tg: "Telegram", tgAria: "Open our Telegram chat",
-      tgScope: "Telegram will open on:", tgClear: "Clear the project from the button",
-      tgNote: "Message copied - paste it into the Telegram chat",
-      tgCopy: "Copy", tgMsg: "Message ready to paste:",
+      sg: "Signal", sgAria: "Open our Signal chat",
+      sgScope: "Signal opens - the copied message is about:", sgClear: "Clear the project from the button",
+      sgNote: "Message copied - paste it into the Signal chat",
+      sgCopy: "Copy", sgMsg: "Message ready to paste in Signal:",
       origNote: "Original note",
       fromMemory: "from the project file in memory",
       memNote: "This project comes from my memory files, not a tracked project, so there is no progress figure.",
@@ -131,7 +131,7 @@
     ok: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
     chart: '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg>',
     search: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></svg>',
-    wa: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 20.5 11.7z"/><path d="M9 8.6c.6-.2 1 .1 1.2.7l.5 1.3c.1.3 0 .6-.2.8l-.5.5c.5 1 1.4 1.9 2.4 2.4l.5-.5c.2-.2.5-.3.8-.2l1.3.5c.6.2.9.6.7 1.2-.2.7-.9 1.2-1.7 1.2-2.9 0-5.6-2.7-5.6-5.6 0-.8.5-1.5 1.2-1.7z"/></svg>',
+    signal: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.3a8.7 8.7 0 0 0-7.5 13.1L3.2 20.8l4.5-1.2A8.7 8.7 0 1 0 12 3.3z"/><path d="M8.7 9.7h6.6M8.7 12.7h4.3"/></svg>',
     chat: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.2-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>'
   };
 
@@ -283,26 +283,23 @@
     for (var i = 0; i < d.projects.length; i++) if (d.projects[i].id === state.current) return d.projects[i];
     return null;
   }
-  var TG_URL = "https://t.me/instinct_telegram_bot";
-  function tgHref(p) {
-    var m = tgMessage(p);
-    return p ? TG_URL + "?text=" + encodeURIComponent(m) : TG_URL;
-  }
-  function tgMessage(p) {
+  var SG_URL = "https://signal.me/#p/+16504681585";
+  /* A signal.me link only opens the chat with him; it cannot carry text, so the
+     message about the current project is copied and pasted by hand. */
+  function sgHref() { return SG_URL; }
+  function sgMessage(p) {
     return "عايز نكمل مشروع: " + ((p && (p.title_ar || p.title)) || "");
   }
-  /* Telegram cannot carry a prefilled message into a bot chat, so the text is
-     copied to the clipboard and the user pastes it. */
-  function tgCopy(txt) {
+  function sgCopy(txt) {
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt)["catch"](function () { tgCopyFallback(txt); });
+        navigator.clipboard.writeText(txt)["catch"](function () { sgCopyFallback(txt); });
         return;
       }
     } catch (e) {}
-    tgCopyFallback(txt);
+    sgCopyFallback(txt);
   }
-  function tgCopyFallback(txt) {
+  function sgCopyFallback(txt) {
     try {
       var ta = document.createElement("textarea");
       ta.value = txt;
@@ -315,19 +312,19 @@
       document.body.removeChild(ta);
     } catch (e) {}
   }
-  function tgToast(msg) {
-    var old = document.getElementById("tgToast");
+  function sgToast(msg) {
+    var old = document.getElementById("sgToast");
     if (old && old.parentNode) old.parentNode.removeChild(old);
-    var d = el("div", "tg-toast", esc(msg));
-    d.id = "tgToast";
+    var d = el("div", "sg-toast", esc(msg));
+    d.id = "sgToast";
     document.body.appendChild(d);
     setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 8000);
   }
-  function tgHandoff(p) {
+  function sgHandoff(p) {
     var pj = p || currentProject();
     if (!pj) return;
-    tgCopy(tgMessage(pj));
-    tgToast(t().tgNote);
+    sgCopy(sgMessage(pj));
+    sgToast(t().sgNote);
   }
   function setCurrent(id) {
     if (state.current === id) return;
@@ -335,37 +332,37 @@
     try {
       if (id) localStorage.setItem(LS.current, id); else localStorage.removeItem(LS.current);
     } catch (e) {}
-    refreshTgScope();
+    refreshSgScope();
   }
-  function refreshTgScope() {
+  function refreshSgScope() {
     var p = currentProject();
-    var a = document.querySelector(".hdr .wabtn");
-    if (a) a.href = tgHref(p);
-    var box = document.getElementById("tgScope");
-    if (box) box.parentNode.replaceChild(tgScopeRow(p), box);
+    var a = document.querySelector(".hdr .sgbtn");
+    if (a) a.href = sgHref(p);
+    var box = document.getElementById("sgScope");
+    if (box) box.parentNode.replaceChild(sgScopeRow(p), box);
   }
-  function tgScopeRow(p) {
-    var row = el("div", "wascope");
-    row.id = "tgScope";
+  function sgScopeRow(p) {
+    var row = el("div", "sgscope");
+    row.id = "sgScope";
     if (!p) { row.style.display = "none"; return row; }
-    row.innerHTML = '<span class="ic">' + ICON.wa + "</span><span>" + esc(t().tgScope) + "</span><b>" +
+    row.innerHTML = '<span class="ic">' + ICON.signal + "</span><span>" + esc(t().sgScope) + "</span><b>" +
       esc(projectTitle(p)) + "</b>";
-    var x = el("button", "wa-x", "✕");
-    x.setAttribute("aria-label", t().tgClear);
+    var x = el("button", "sg-x", "✕");
+    x.setAttribute("aria-label", t().sgClear);
     x.onclick = function () { setCurrent(null); };
     row.appendChild(x);
     return row;
   }
 
-  /* always-there way back into the Telegram conversation */
-  function tgButton() {
-    var a = el("a", "wabtn");
-    a.href = tgHref(currentProject());
+  /* always-there way back into the Signal conversation */
+  function sgButton() {
+    var a = el("a", "sgbtn");
+    a.href = sgHref(currentProject());
     a.target = "_blank";
     a.rel = "noopener noreferrer";
-    a.setAttribute("aria-label", t().tgAria);
-    a.innerHTML = ICON.wa + "<span>" + esc(t().tg) + "</span>";
-    a.onclick = function () { tgHandoff(currentProject()); };
+    a.setAttribute("aria-label", t().sgAria);
+    a.innerHTML = ICON.signal + "<span>" + esc(t().sg) + "</span>";
+    a.onclick = function () { sgHandoff(currentProject()); };
     return a;
   }
 
@@ -457,7 +454,7 @@
     var note = el("p", "lock-note", esc(t().wherePass));
     w.appendChild(note);
     var lrow = el("div", "lock-actions");
-    lrow.appendChild(tgButton());
+    lrow.appendChild(sgButton());
     lrow.appendChild(langButton());
     w.appendChild(lrow);
     app.appendChild(w);
@@ -492,7 +489,7 @@
       '<div class="t"><h1>' + esc(t().appName) + "</h1>" +
       '<p class="sub">' + esc(t().appSub) + " · " + esc(todayLabel()) + "</p></div>";
     var btns = el("div", "hdr-btns");
-    btns.appendChild(tgButton());
+    btns.appendChild(sgButton());
     btns.appendChild(langButton());
     h.appendChild(btns);
     return h;
@@ -605,30 +602,30 @@
     return row;
   }
 
-  function tgLink(p) {
-    var a = el("a", "wa-btn", ICON.chat + " " + esc(t().continueChat));
-    a.href = tgHref(p);
+  function sgLink(p) {
+    var a = el("a", "sg-btn", ICON.chat + " " + esc(t().continueChat));
+    a.href = sgHref(p);
     a.target = "_blank";
     a.rel = "noopener noreferrer";
-    a.onclick = function () { tgHandoff(p); };
+    a.onclick = function () { sgHandoff(p); };
     return a;
   }
 
   /* the exact line is always on screen, so a blocked clipboard still leaves him
      something he can long-press and copy by hand */
-  function tgMsgRow(p) {
-    var wrap = el("div", "tg-msg");
-    var lab = el("div", "tg-lab", esc(t().tgMsg));
-    var row = el("div", "tg-row");
-    var txt = el("div", "tg-text", esc(tgMessage(p)));
+  function sgMsgRow(p) {
+    var wrap = el("div", "sg-msg");
+    var lab = el("div", "sg-lab", esc(t().sgMsg));
+    var row = el("div", "sg-row");
+    var txt = el("div", "sg-text", esc(sgMessage(p)));
     txt.setAttribute("dir", "rtl");
-    var b = el("button", "tg-copy", esc(t().tgCopy));
+    var b = el("button", "sg-copy", esc(t().sgCopy));
     b.type = "button";
-    b.setAttribute("aria-label", t().tgCopy);
+    b.setAttribute("aria-label", t().sgCopy);
     b.onclick = function (ev) {
       if (ev && ev.stopPropagation) ev.stopPropagation();
-      tgCopy(tgMessage(p));
-      tgToast(t().tgNote);
+      sgCopy(sgMessage(p));
+      sgToast(t().sgNote);
     };
     row.appendChild(txt);
     row.appendChild(b);
@@ -667,8 +664,8 @@
     c.onclick = function (ev) {
       setCurrent(p.id);
     };
-    c.appendChild(tgLink(p));
-    c.appendChild(tgMsgRow(p));
+    c.appendChild(sgLink(p));
+    c.appendChild(sgMsgRow(p));
 
     var hasDetails = (p.updates && p.updates.length) || isMem;
     if (hasDetails) {
@@ -734,7 +731,7 @@
     app.innerHTML = "";
 
     app.appendChild(header(d));
-    app.appendChild(tgScopeRow(currentProject()));
+    app.appendChild(sgScopeRow(currentProject()));
     app.appendChild(statusBanner(d));
 
     var isSunday = new Date().getDay() === 0;

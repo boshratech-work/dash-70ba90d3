@@ -1,7 +1,7 @@
 /* Offline cache for the Boshra Tech dashboard.
    Rule: with a connection the newest build always wins. The cache is only the
    offline fallback, so an old copy can never show while the phone is online. */
-var CACHE = "bt-dash-v18";
+var CACHE = "bt-dash-v19";
 var ASSETS = [
   "./",
   "./index.html",
